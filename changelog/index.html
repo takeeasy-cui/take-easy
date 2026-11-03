@@ -26,7 +26,25 @@
     <!-- 新版本发布时，在顶部插入新条目 -->
     <div class="card" style="margin-bottom:16px;border:1px solid var(--primary);">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <span style="font-weight:800;font-size:16px;">v2.0.1 <span class="badge badge-blue" style="margin-left:6px;">最新</span></span>
+        <span style="font-weight:800;font-size:16px;">v2.1 <span class="badge badge-blue" style="margin-left:6px;">最新</span></span>
+        <span class="mono">2026-11-03</span>
+      </div>
+      <ul style="margin-top:10px;padding-left:20px;color:var(--text-2);font-size:14px;">
+        <li>新增「番茄下载器」应用：四 Tab（<b>书架 / 榜单 / 搜索 / 下载</b>）——本地书架秒开（默认入口不联网，点榜单才联网），下载成品独立落 TF 卡「<b>番茄下载</b>」子目录，点书直接读、退出阅读自动回番茄</li>
+        <li>番茄封面下载修复：字节图床按 Accept 协商返回 WEBP 导致封面不显示，现自动改写为无签名 jpg 直链 + 魔数校验</li>
+        <li>「微信读书」整体改版：<b>3×3 封面网格</b>（9 本/页，点封面直接阅读、未下载带角标）；顶栏与书架改为与番茄一致的文字排版（去卡片框）</li>
+        <li>微信读书书籍详情页：<b>简介 / 分类 / 字数 / 评分 / 云端进度</b>一览，点「获取简介与云端进度」在线拉取</li>
+        <li><b>云端进度续读</b>：打开已下载的书自动落到云端阅读章节（按章节字数分布映射，不再从头翻）；退出阅读自动上传本机进度，真双向同步</li>
+        <li>修复：微信读书退出阅读后偶发「请插入 TF 卡」误报；退出链路理顺（阅读 → 微信读书 → 应用页，不再落到书架页）</li>
+        <li>首页书卡改<b>液态玻璃</b>：封面铺满整卡 + 磨砂玻璃信息区（七抽头高斯 + 边缘折射 + 亮边），只保留书名与百分比</li>
+        <li>番茄下载器 / 微信读书图标改用官方参考图灰阶位图：番茄主体加深 + 圆角轮廓线</li>
+        <li>阅读月度数据<b>永久留档</b>：每日时长按月落 TF 卡，阅读数据面板翻到任意历史月份都能看到当年打卡记录（从本版起积累）</li>
+        <li>本版无分区变化：网页刷机或 TF 卡直刷（2.0 设备用 Pico-update.bin）均不勾选「擦除设备」，书籍与设置保留</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-bottom:16px;border:1px solid var(--primary);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-weight:800;font-size:16px;">v2.0.1 <span class="badge" style="margin-left:6px;">稳定版</span></span>
         <span class="mono">2026-10-30</span>
       </div>
       <ul style="margin-top:10px;padding-left:20px;color:var(--text-2);font-size:14px;">

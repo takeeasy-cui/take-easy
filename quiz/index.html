@@ -70,8 +70,8 @@
           <div id="import-info" class="qz-note" style="display:none;"></div>
         </div>
         <div class="field">
-          <label for="body">题库文本（Q / A / B / C / D / R / E 格式）</label>
-          <textarea id="body" class="qz-textarea" spellcheck="false" placeholder="Q 题干&#10;A 选项一&#10;B 选项二&#10;C 选项三&#10;D 选项四&#10;R A&#10;E 解析（答错时的讲解）&#10;&#10;（照这个样子，一题一段，可以写很多题）"></textarea>
+          <label for="body">题库文本（Q / A / B / C / D / E / R / F 格式）</label>
+          <textarea id="body" class="qz-textarea" spellcheck="false" placeholder="Q 题干&#10;A 选项一&#10;B 选项二&#10;C 选项三&#10;D 选项四&#10;E 选项五（可选）&#10;R A&#10;F 解析（答错时的讲解）&#10;&#10;（照这个样子，一题一段，可以写很多题）"></textarea>
           <div class="qz-row">
             <button type="button" id="sample" class="btn btn-ghost">填入示例</button>
             <button type="button" id="smart" class="btn btn-ghost" title="把题号式/表格式题库转成标准格式">外部题库智能转换</button>
@@ -179,9 +179,10 @@ A 第一个选项
 B 第二个选项
 C 第三个选项
 D 第四个选项
-R A          ← 正确答案（A/B/C/D 中的一个字母）
-E 解析：答对答错都会显示，用来加深记忆</pre>
-            <p style="margin:10px 0 0;">规则：<b>Q</b> 开始新一题；四个选项 <b>A–D</b> 与答案 <b>R</b> 必填，<b>E</b> 建议填写；<code>//</code> 开头的行是注释，空行随意；单行题干/选项≤85 个汉字、解析≤170 个汉字（超长设备端会截断）；单包最多 512 题。</p>
+E 第五个选项（可选，写了就是 5 选项题）
+R A          ← 正确答案（A-E 中的字母；多选写多个，如 ACD）
+F 解析：答对答错都会显示，用来加深记忆</pre>
+            <p style="margin:10px 0 0;">规则：<b>Q</b> 开始新一题；选项 <b>A–D</b> 必填、<b>E</b> 可选（写了即 5 选项题）；答案 <b>R</b> 必填；解析写 <b>F</b>（写在 R 后的 <b>E</b> 也认，但 E 同时用作选项时必须用 F）；<code>//</code> 开头的行是注释，空行随意；单行题干/选项≤85 个汉字、解析≤170 个汉字（超长设备端会截断）；单包最多 512 题。</p>
           </div>
         </details>
         <details class="faq-item">
@@ -207,7 +208,7 @@ C 火药
 D 印刷术
 正确答案：A、C、D</pre>
             <p style="margin:10px 0 0;"><b>② 表格式</b>（Excel 单元格直接复制/CSV）：制表符或 <code>|</code> 分隔；有表头按列名映射（题干/选项A…/答案/题型/解析），无表头按「题干+A-D+答案（+解析）」顺序识别；题型列写 多选/判断 也认。</p>
-            <p style="margin:8px 0 0;">转换时：判断题没写选项会自动补「对/错」；单选只有 3 个选项自动补占位并提醒；含 E/F 选项或读不出答案的题会跳过并说明原因——转换报告一目了然。</p>
+            <p style="margin:8px 0 0;">转换时：判断题没写选项会自动补「对/错」；单选只有 3-4 个选项自动补占位并提醒；多选支持 A-E 五个选项；含 F 及之后字母的选项或读不出答案的题会跳过并说明原因——转换报告一目了然。</p>
           </div>
         </details>
         <details class="faq-item">
@@ -265,10 +266,10 @@ D 印刷术
 
     function halfize(s) { return String(s).replace(/[ＡＢＣＤＥＦａｂｃｄｅｆ／]/g, (c) => { const i = "ＡＢＣＤＥＦａｂｃｄｅｆ／".indexOf(c); return "ABCDEFabcdef/"[i]; }); }
     function stripSep(v) { return halfize(v).replace(new RegExp(SEP_CH, "g"), ""); }
-    /* 答案字母串：全为 A-D（1–4 个、不重复），归一为升序；非法返回 null */
+    /* 答案字母串：全为 A-E（1–5 个、不重复），归一为升序；非法返回 null */
     function ansLetters(v) {
       const t = stripSep(v).toUpperCase();
-      if (!/^[A-D]{1,4}$/.test(t)) return null;
+      if (!/^[A-E]{1,5}$/.test(t)) return null;
       return new Set(t).size === t.length ? t.split("").sort().join("") : null;
     }
     /* 判断词 → 对/错；非法返回 null */
@@ -335,7 +336,7 @@ D 印刷术
       const sm = stripMarks(q.stem);
       const stem = sm.stem;
       if (!stem) { acc.drops.push("有题目题干为空，已跳过"); return; }
-      if (q.ef) { acc.drops.push("“" + brief(stem) + "”含 E/F 选项（设备最多 4 个选项），已跳过"); return; }
+      if (q.ef) { acc.drops.push("“" + brief(stem) + "”含 F 选项（设备最多 5 个选项），已跳过"); return; }
       const letters = ansLetters(q.ans);
       const jv = judgeVal(q.ans);
       const A = (q.opts.A || "").trim(), B = (q.opts.B || "").trim();
@@ -354,7 +355,7 @@ D 印刷术
       } else if (jv) {
         t = "judge"; R = jv;
         if (!abTF) {
-          if (A || B || (q.opts.C || "") || (q.opts.D || ""))
+          if (A || B || (q.opts.C || "") || (q.opts.D || "") || (q.opts.E || ""))
             acc.notes.push("“" + brief(stem) + "”是判断题但 A/B 不是 对/错 文本，已重置为 对/错 两项");
           q.opts = {};
         }
@@ -370,8 +371,11 @@ D 印刷术
         L.push("A " + jA);
         L.push("B " + jB);
       } else {
+        /* 2026-11-10 多选 5 选项：A-E 五选项全量发射（E 缺省补占位）；
+         * 有 E 内容时解析行改用 F（设备端 E=R 前选项 / F=解析）。 */
+        const hasE = !!(q.opts.E || "").trim();
         const pad = [];
-        for (const k of ["A", "B", "C", "D"]) {
+        for (const k of ["A", "B", "C", "D", "E"]) {
           let v = (q.opts[k] || "").trim();
           if (!v) { v = "（无此选项）"; pad.push(k); }
           L.push(k + " " + v);
@@ -379,7 +383,9 @@ D 印刷术
         if (pad.length) acc.notes.push("“" + brief(stem) + "”缺 " + pad.join("/") + " 选项，已补“（无此选项）”占位");
       }
       L.push("R " + R);
-      if (q.exp && String(q.exp).trim()) L.push("E " + String(q.exp).trim());
+      /* E 行=解析（R 后）写法与设备兼容；题有 E 选项时解析换 F 行，避免歧义。 */
+      const expLine = (q.opts.E || "").trim() ? "F " : "E ";
+      if (q.exp && String(q.exp).trim()) L.push(expLine + String(q.exp).trim());
       L.push("");
       acc.lines.push(L.join("\n"));
       acc.kinds[t] = (acc.kinds[t] || 0) + 1;
@@ -410,7 +416,7 @@ D 印刷术
         const o = matchOption(l);
         if (o) {
           if (!cur) { acc.drops.push("第 " + (i + 1) + " 行的选项 " + o.letter + " 出现在题干之前，忽略"); return; }
-          if (o.letter === "E" || o.letter === "F") { cur.ef += o.letter; return; }
+          if (o.letter === "F") { cur.ef += o.letter; return; }   /* 2026-11-10：E 升选项，F 超 5 选项丢题 */
           if (cur.opts[o.letter] != null) cur.opts[o.letter] += " " + o.text;
           else cur.opts[o.letter] = o.text;
           return;
@@ -418,10 +424,10 @@ D 印刷术
         const st = stemNumbered(l);
         if (st !== null) { start(st); return; }
         if (!cur) { start(l); if (!unflag) { acc.notes.push("首题未带题号，已按题干识别"); unflag = true; } return; }
-        const hasOpt = cur.opts.A != null || cur.opts.B != null || cur.opts.C != null || cur.opts.D != null;
+        const hasOpt = cur.opts.A != null || cur.opts.B != null || cur.opts.C != null || cur.opts.D != null || cur.opts.E != null;
         if (cur.ans) { cur.exp = joinEx(cur.exp, l); return; }
         if (!hasOpt) { cur.stem += " " + l; return; }
-        const ks = ["A", "B", "C", "D"].filter((k) => cur.opts[k] != null);
+        const ks = ["A", "B", "C", "D", "E"].filter((k) => cur.opts[k] != null);
         cur.opts[ks[ks.length - 1]] += " " + l;
       });
       flush();
@@ -435,10 +441,10 @@ D 印刷术
       const sep = tabRows >= raw.length / 2 ? "\t" : "|";
       let rows = raw.map((l) => l.split(sep).map((c) => c.trim()));
       let map = null;
-      const h = rows[0].map((c) => halfize(c).replace(/\s+/g, ""));
+        const h = rows[0].map((c) => halfize(c).replace(/\s+/g, ""));
       if (h.some((c) => /题干|题目|题面|问题/.test(c)) && h.some((c) => /答案|解析|题型/.test(c))) {
         const optIdx = {};
-        h.forEach((c, i) => { const mm = c.match(/^[（(]?(?:选项)?([A-D])[）)]?$/); if (mm) optIdx[mm[1]] = i; });
+        h.forEach((c, i) => { const mm = c.match(/^[（(]?(?:选项)?([A-E])[）)]?$/); if (mm) optIdx[mm[1]] = i; });
         const col = (rx) => h.findIndex((c) => rx.test(c));
         const cStem = col(/题干|题目|题面|问题/);
         const cAns = col(/正确答案|参考答案|标准答案|答案/);
@@ -453,7 +459,7 @@ D 印刷术
           const hits = rows.filter((r) => (r[c] || "") && (ansLetters(r[c]) || judgeVal(r[c]))).length;
           if (hits >= bestHits) { bestHits = hits; best = c; }   /* 右侧优先 */
         }
-        if (best < 0 || bestHits < 1) { acc.drops.push("表格式未找到答案列（各列都不像 A-D 字母或 对/错），整表跳过"); return; }
+        if (best < 0 || bestHits < 1) { acc.drops.push("表格式未找到答案列（各列都不像 A-E 字母或 对/错），整表跳过"); return; }
         map = { mode: "auto", stem: 0, ans: best, typ: -1, optIdx: null, optEnd: best };
       }
       rows.forEach((r, ri) => {
@@ -472,8 +478,8 @@ D 印刷术
           for (let c = 1; c < map.optEnd && c < r.length; c++) {
             const v = (r[c] || "").trim();
             if (!v) continue;
-            if (oi >= 4) { acc.drops.push("表格第 " + (ri + 1) + " 行选项超过 4 个，跳过该题"); return; }
-            q.opts["ABCD"[oi]] = v;
+            if (oi >= 5) { acc.drops.push("表格第 " + (ri + 1) + " 行选项超过 5 个，跳过该题"); return; }
+            q.opts["ABCDE"[oi]] = v;
             oi++;
           }
         }
@@ -497,7 +503,7 @@ D 印刷术
       return { kind: kind, internal: false, text: out, total: total, kinds: acc.kinds, notes: acc.notes, drops: acc.drops };
     }
 
-    /* ---------- 校验（R 规则与设备固件同步：多选/判断） ---------- */
+    /* ---------- 校验（R 规则与设备固件同步：多选/判断；2026-11-10 五选项 + F 解析） ---------- */
     function parse(text) {
       const lines = text.split("\n");
       const errors = [], warns = [];
@@ -507,7 +513,7 @@ D 印刷术
         if (!cur) return;
         const ar = analyzeR(cur.R, cur.opts);
         if (!ar)
-          errors.push({ q: cur.n, line: cur.line, msg: "R 无法识别（" + (cur.R === null ? "未填" : "“" + cur.R.trim().slice(0, 12) + "”") + "）：单选 1 个字母、多选 2-4 个字母、判断写 对 或 错" });
+          errors.push({ q: cur.n, line: cur.line, msg: "R 无法识别（" + (cur.R === null ? "未填" : "“" + cur.R.trim().slice(0, 12) + "”") + "）：单选 1 个字母、多选 2-5 个字母、判断写 对 或 错" });
         else if (ar.t === "judge") {
           kinds.judge++;
           for (const k of ["A", "B"])
@@ -518,23 +524,24 @@ D 印刷术
             if (TF_TXT.indexOf(A) < 0 || TF_TXT.indexOf(B) < 0)
               errors.push({ q: cur.n, line: cur.line, msg: "判断题 A、B 行需为 对/错（或 正确/错误）文本" });
           }
-          for (const k of ["C", "D"])
+          for (const k of ["C", "D", "E"])
             if (cur.has[k] === 1 && (cur.opts[k] || "").trim())
               warns.push({ q: cur.n, line: cur.line, msg: "判断题只显示 A/B 两项，" + k + " 行将被忽略" });
         } else {
           kinds[ar.t]++;
-          for (const k of ["A", "B", "C", "D"])
+          const need = cur.has.E ? ["A", "B", "C", "D", "E"] : ["A", "B", "C", "D"];
+          for (const k of need)
             if (!cur.has[k]) errors.push({ q: cur.n, line: cur.line, msg: "缺少 " + k + " 选项" });
             else if (cur.has[k] > 1) errors.push({ q: cur.n, line: cur.line, msg: k + " 选项重复" });
         }
         if (cur.has.Q > 1) errors.push({ q: cur.n, line: cur.line, msg: "题干行重复" });
         if (!cur.stem.trim()) errors.push({ q: cur.n, line: cur.line, msg: "题干为空" });
-        for (const k of ["A", "B", "C", "D"])
+        for (const k of ["A", "B", "C", "D", "E"])
           if (cur.has[k] === 1 && !cur.opts[k].trim())
             warns.push({ q: cur.n, line: cur.line, msg: k + " 选项内容为空" });
-        if (!cur.has.E) warns.push({ q: cur.n, line: cur.line, msg: "未写 E 解析（建议补上，答题反馈时显示）" });
+        if (!cur.has.E && !cur.has.F) warns.push({ q: cur.n, line: cur.line, msg: "未写解析（E/F 行建议补上，答题反馈时显示）" });
         if (cur.stemLen > 255) warns.push({ q: cur.n, line: cur.line, msg: "题干超 255 字节，设备端将截断" });
-        for (const k of ["A", "B", "C", "D"])
+        for (const k of ["A", "B", "C", "D", "E"])
           if (cur.optLen[k] > 255) warns.push({ q: cur.n, line: cur.line, msg: k + " 选项超 255 字节，设备端将截断" });
         if (cur.exLen > 511) warns.push({ q: cur.n, line: cur.line, msg: "解析超 511 字节，设备端将截断" });
       };
@@ -542,19 +549,21 @@ D 印刷术
         const ln = i + 1;
         if (/^Q /.test(l)) {
           flush();
-          cur = { n: ++qn, line: ln, has: { Q: 1, A: 0, B: 0, C: 0, D: 0, E: 0 }, R: null,
+          cur = { n: ++qn, line: ln, has: { Q: 1, A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 }, R: null,
                   stem: l.slice(2), stemLen: bytes(l.slice(2)),
-                  opts: {}, optLen: {}, exLen: 0 };
+                  opts: {}, optLen: {}, exLen: 0, rSeen: false };
           return;
         }
         if (!cur) return;
-        const m = l.match(/^([A-ER]) (.*)$/);
+        const m = l.match(/^([A-FR]) (.*)$/);
         if (!m) return; /* 注释/空行等设备端忽略 */
-        const k = m[1], v = m[2];
-        if (k === "R") { if (cur.R !== null) errors.push({ q: cur.n, line: ln, msg: "R 重复" }); else cur.R = v; return; }
+        let k = m[1], v = m[2];
+        if (k === "R") { cur.rSeen = true; if (cur.R !== null) errors.push({ q: cur.n, line: ln, msg: "R 重复" }); else cur.R = v; return; }
+        /* 设备同款语义：R 前的 E=选项，R 后的 E/F=解析。工坊按用户写的顺序校验。 */
+        if (k === "E" && cur.rSeen) k = "F";
         cur.has[k]++;
         cur.opts[k] = v; cur.optLen[k] = bytes(v);
-        if (k === "E") cur.exLen = bytes(v);
+        if (k === "F") cur.exLen = bytes(v);
       });
       flush();
       if (qn === 0) errors.push({ line: 0, msg: "未检测到题目：需要以“Q ”开头的题干行（其他格式请点「外部题库智能转换」）" });
@@ -714,26 +723,27 @@ D 印刷术
 "C 太平洋\n" +
 "D 北冰洋\n" +
 "R C\n" +
-"E 太平洋面积约1.8亿平方公里，几乎与全球陆地总面积相当。\n\n" +
+"F 太平洋面积约1.8亿平方公里，几乎与全球陆地总面积相当。\n\n" +
 "Q 「光年」是时间单位。\n" +
 "A 对\n" +
 "B 错\n" +
 "R 错\n" +
-"E 光年是长度单位：光在真空中一年走过的距离，约9.46万亿公里。\n\n" +
+"F 光年是长度单位：光在真空中一年走过的距离，约9.46万亿公里。\n\n" +
 "Q 以下属于中国古代四大发明的有？\n" +
 "A 造纸术\n" +
 "B 地震仪\n" +
 "C 火药\n" +
-"D 印刷术\n" +
-"R ACD\n" +
-"E 四大发明＝造纸术、指南针、火药、印刷术；地震仪是张衡的杰作，但不在四大发明之列。\n\n" +
+"D 指南针\n" +
+"E 印刷术\n" +
+"R ACDE\n" +
+"F 四大发明＝造纸术、指南针、火药、印刷术；地震仪是张衡的杰作，但不在四大发明之列——五选项多选题示例。\n\n" +
 "Q 中国四大名著不包括？\n" +
 "A 《三国演义》\n" +
 "B 《西游记》\n" +
 "C 《聊斋志异》\n" +
 "D 《水浒传》\n" +
 "R C\n" +
-"E 四大名著＝《三国演义》《西游记》《水浒传》《红楼梦》；《聊斋志异》是文言短篇小说集。";
+"F 四大名著＝《三国演义》《西游记》《水浒传》《红楼梦》；《聊斋志异》是文言短篇小说集。";
       if (!title.value.trim()) title.value = "示例题库";
       $("import-info").style.display = "none";
       syncPkg(); revalidate(); saveSoon();

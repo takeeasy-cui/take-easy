@@ -1,0 +1,12 @@
+{
+  "layout": "pico-dual-4m-v1",
+  "sha256": "e32566007c5ca4df827a88bb8f4d64c14a93e168cc21e917d4bf43d8fac5a6a9",
+  "board": "RDP-G01-W",
+  "minimum_base_version": "1.0",
+  "notes": "V2.3：番茄小说扫码登录+云端书架（封面网格/详情/整本下载）；微信读书新增在线模式（自动同步+流式直开）；下载不随退出中断、原地进度；封面缓存统一。",
+  "schema": 1,
+  "project": "Read_Pico",
+  "size": 3987472,
+  "version": "2.3",
+  "url": "https://take-easy.pages.dev/Pico-update-2.3.bin"
+}

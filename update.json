@@ -1,12 +1,13 @@
 {
   "layout": "pico-dual-4m-v1",
-  "sha256": "e32566007c5ca4df827a88bb8f4d64c14a93e168cc21e917d4bf43d8fac5a6a9",
+  "sha256": "3c6db6cda8232968ba04a8847ef9b9421297256651338b025d69c8bffed179dd",
+  "gz_url": "https://take-easy.pages.dev/Pico-update-2.3.3.bin.gz",
   "board": "RDP-G01-W",
-  "minimum_base_version": "1.0",
-  "notes": "V2.3：番茄小说扫码登录+云端书架（封面网格/详情/整本下载）；微信读书新增在线模式（自动同步+流式直开）；下载不随退出中断、原地进度；封面缓存统一。",
+  "minimum_base_version": "1.0.0",
+  "notes": "V2.3.3 阅读性能批：字体渲染全面提速（4-bit 字形缓存翻倍、SD 读表优化），翻页与排版更流畅；在线阅读预取升级——阅读缓存区间也会自动预取并保持联网，跳章等待大幅缩短；新增浏览书架期间后台预建网络，点开书籍不再等联网；阅读进度上传改为窗口期静默同步，不再影响操作；书架秒开（后台任务期间进出书架不空白）；修复长篇 EPUB 首开时偶发「存储卡错误」（文件句柄耗尽）；顶栏与长按菜单细节优化。适用于所有 1.0+ 设备，OTA 与网页刷机均可，设备数据保留。",
   "schema": 1,
   "project": "Read_Pico",
-  "size": 3987472,
-  "version": "2.3",
-  "url": "https://take-easy.pages.dev/Pico-update-2.3.bin"
+  "size": 4069392,
+  "version": "2.3.3",
+  "url": "https://take-easy.pages.dev/Pico-update-2.3.3.bin"
 }

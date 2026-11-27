@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -26,7 +26,34 @@
     <!-- 新版本发布时，在顶部插入新条目 -->
     <div class="card" style="margin-bottom:16px;border:1px solid var(--primary);">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <span style="font-weight:800;font-size:16px;">v2.3 <span class="badge badge-blue" style="margin-left:6px;">最新</span></span>
+        <span style="font-weight:800;font-size:16px;">v2.3.3 阅读性能批 <span class="badge badge-blue" style="margin-left:6px;">最新</span></span>
+        <span class="mono">2026-11-27</span>
+      </div>
+      <ul style="margin-top:10px;padding-left:20px;color:var(--text-2);font-size:14px;">
+        <li><b>字体渲染提速</b>：字形缓存升级 4-bit 格式（同样内存装双倍字形）+ SD 读表优化，缺字补载耗时下降近一半，排版与翻页更流畅</li>
+        <li><b>在线阅读预取升级</b>：阅读已缓存章节时也会自动预取后续窗口并保持联网——跳章（尤其大幅跳章）等待大幅缩短；整本已缓存的书不会多耗流量</li>
+        <li><b>点书免等联网</b>：浏览书架期间后台预先建好网络连接，点开书直接开始下载，不再有联网等待；锁屏唤醒后自动补链</li>
+        <li><b>进度静默同步</b>：阅读进度上报改到联网窗口期静默完成，不再拖慢退书操作，网络不佳时自动补报</li>
+        <li><b>书架秒开</b>：跳章 / 同步等后台任务进行中进出书架、翻页不再出现空白书架</li>
+        <li><b>稳定性修复</b>：修复长篇 EPUB 首开时偶发「存储卡错误」（文件句柄耗尽）；顶栏去掉多余的本数计数；长按菜单右键直接回书架</li>
+        <li>本版无分区变化，OTA / 网页刷机不擦设备，书籍、字体与设置保留</li>
+      </ul>
+    </div>    <div class="card" style="margin-bottom:16px;border:1px solid var(--primary);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-weight:800;font-size:16px;">v2.3.2 正式版 <span class="badge" style="margin-left:6px;">历史</span></span>
+        <span class="mono">2026-11-23</span>
+      </div>
+      <ul style="margin-top:10px;padding-left:20px;color:var(--text-2);font-size:14px;">
+        <li><b>JPEG 图片快速解码</b>：基线 JPEG（绝大多数 JPG 文件）改走快速通道，解码提速约 3 倍——书封、插图、壁纸、云封面打开更快；灰度 JPEG 不再解码失败</li>
+        <li><b>升级重启可靠性</b>：修复升级安装后设备偶发停在"即将重启"界面的问题，确认安装后 3 秒内必定重启</li>
+        <li><b>阅读预渲染内存保护</b>：后台预绘下一页前检查内存余量，内存紧张时自动让位，阅读器不再被后台任务挤压</li>
+        <li><b>翻页一致性</b>：屏幕高压轨空闲保活由 8 秒延长到 30 秒，减少反复断电上电对显示一致与网络的影响</li>
+        <li><b>升级下载抗断流</b>：网络中断后压缩通道自动整包重下（含普通通道兜底），不再因断点数据损坏而升级失败</li>
+        <li>本版无分区变化，OTA / 网页刷机不擦设备，书籍、字体与设置保留</li>
+      </ul>
+    </div>    <div class="card" style="margin-bottom:16px;border:1px solid var(--primary);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-weight:800;font-size:16px;">v2.3 <span class="badge" style="margin-left:6px;">稳定版</span></span>
         <span class="mono">2026-11-17</span>
       </div>
       <ul style="margin-top:10px;padding-left:20px;color:var(--text-2);font-size:14px;">

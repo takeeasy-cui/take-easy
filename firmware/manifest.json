@@ -1,6 +1,6 @@
 {
   "name": "take-easy",
-  "version": "2.3",
+  "version": "2.3.3",
   "new_install_prompt_erase": true,
   "builds": [
     {
@@ -8,31 +8,31 @@
       "improv": false,
       "parts": [
         {
-          "path": "v2.3/bootloader.bin",
+          "path": "v2.3.3/bootloader.bin",
           "offset": 0,
           "size": 21232,
-          "sha256": "f642892e740b7e55fe1ea2deb3ff0baed304a40af6db89f6f67a5d294b12a6e8"
+          "sha256": "0268a32bcc2277c93e575e793ad0df0900080b2971610c8492a2241e35a4d8d5"
         },
         {
-          "path": "v2.3/partitions.bin",
+          "path": "v2.3.3/partitions.bin",
           "offset": 32768,
           "size": 3072,
           "sha256": "399ca4ad739bb3ab8f6b86b6ceae1103660e0db3fb1d376761cf6967db6d6a54"
         },
         {
-          "path": "v2.3/firmware.bin",
+          "path": "v2.3.3/firmware.bin",
           "offset": 65536,
-          "size": 3987472,
-          "sha256": "e32566007c5ca4df827a88bb8f4d64c14a93e168cc21e917d4bf43d8fac5a6a9"
+          "size": 4069392,
+          "sha256": "3c6db6cda8232968ba04a8847ef9b9421297256651338b025d69c8bffed179dd"
         },
         {
-          "path": "v2.3/ime_partition_image.bin",
+          "path": "v2.3.3/ime_partition_image.bin",
           "offset": 5308416,
           "size": 1044810,
           "sha256": "27fec9eec6f74dac3083b4d9467ea74d6b1f66d4459927d086735fc2f93fd7cb"
         },
         {
-          "path": "v2.3/ota_data_initial.bin",
+          "path": "v2.3.3/ota_data_initial.bin",
           "offset": 11599872,
           "size": 8192,
           "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
@@ -42,11 +42,11 @@
   ],
   "pico_ota": {
     "layout": "pico-ime-compact-1m-v1",
-    "base_version": "2.3",
+    "base_version": "2.3.3",
     "minimum_base_version": "1.0",
-    "previous_version": "2.2",
+    "previous_version": "2.3.2",
     "rollback": true
   },
-  "updated_at": "2026-11-17T18:30:00+08:00",
-  "notes": "V2.3（番茄云书架 + 微读在线模式）：番茄小说——手机扫码登录，一键拉取云端书架（封面 3×3 网格 + 已读进度 + 书籍详情：简介/作者/章数），未下载的书详情页直接整本下载、已下载点开即读；下载不随退出中断（后台续跑至整本完成），按钮即进度条（下载中 % → 打开阅读），按返回先回书架再按一次才退应用。微信读书——新增「在线/离线」模式（书架右上角胶囊）：在线进入自动同步云端书架与进度，未下载的书流式直开在线阅读（边下边读不用等）；离线保持本地缓存秒开。封面缓存微读/番茄三套格式统一为一套共用（零重复）；番茄应用正式更名「番茄小说」。本版无分区变化，网页刷机不勾选「擦除设备」即可，书籍与设置保留。"
+  "updated_at": "2026-11-27T21:30:00+08:00",
+  "notes": "V2.3.3 阅读性能批：字体渲染全面提速（4-bit 字形缓存翻倍、SD 读表优化，缺字补载近减半）；在线阅读预取升级——读缓存章节也自动预取并保持联网，跳章等待大幅缩短；浏览书架期间后台预建网络，点书免等联网；阅读进度改为窗口期静默同步；书架秒开（后台任务期间不空白）；修复长篇 EPUB 首开偶发「存储卡错误」（文件句柄耗尽）；顶栏与长按菜单细节优化。bootloader / 分区 / 输入法资产与 2.3.2 一致，网页刷机不勾选「擦除设备」即可，书籍、字体与设置保留。"
 }
